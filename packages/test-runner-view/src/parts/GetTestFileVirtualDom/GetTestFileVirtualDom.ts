@@ -2,6 +2,7 @@ import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { mergeClassNames, text, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { TestFile } from '../TestRunnerState/TestRunnerState.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
+import { runTest } from '../UiStrings/UiStrings.ts'
 
 const testFileRow: VirtualDomNode = {
   childCount: 2,
@@ -29,7 +30,7 @@ export const getTestFileVirtualDom = (testFile: TestFile): readonly VirtualDomNo
     },
     text(testFile.name),
     {
-      ariaLabel: `Run ${testFile.name}`,
+      ariaLabel: runTest(testFile.name),
       childCount: 1,
       className: testFileRunButtonClassName,
       name: testFile.uri,
