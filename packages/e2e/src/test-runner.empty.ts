@@ -5,9 +5,9 @@ export const name = 'test-runner.empty'
 // The bundled editor fixture does not register the Test Runner sidebar.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, SideBar }) => {
+export const test: Test = async ({ expect, FileSystem, Locator, SideBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await SideBar.open('Test Runner')
 
