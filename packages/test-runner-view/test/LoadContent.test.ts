@@ -15,7 +15,7 @@ test('loads test files from the workspace', async () => {
 
   const result = await loadContent(state)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     testFiles: [
       { name: 'first.test.ts', uri: 'file:///workspace/first.test.ts' },
@@ -23,5 +23,5 @@ test('loads test files from the workspace', async () => {
       { name: 'third.test.ts', uri: 'C:\\workspace\\third.test.ts' },
     ],
   })
-  expect(mockRpc.invocations).toEqual([['FileSystem.glob', 'file:///workspace', '**/*.test.ts']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.glob', 'file:///workspace', '**/*.test.ts']])
 })

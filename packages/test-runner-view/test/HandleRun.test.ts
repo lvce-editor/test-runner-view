@@ -16,7 +16,7 @@ test('shows a not implemented message', async () => {
   const result = await handleRun(state, 'file:///workspace/example.test.ts')
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ConfirmPrompt.showErrorMessage',
       {
