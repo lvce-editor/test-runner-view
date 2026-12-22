@@ -4,7 +4,7 @@ import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctio
 import { getTestRunnerVirtualDom } from '../src/parts/GetTestRunnerVirtualDom/GetTestRunnerVirtualDom.ts'
 
 test('renders an empty test list', () => {
-  expect(getTestRunnerVirtualDom([])).toEqual([
+  expect(getTestRunnerVirtualDom([])).toStrictEqual([
     {
       childCount: 0,
       className: mergeClassNames('Viewlet', 'TestRunner', 'Tree'),
@@ -19,7 +19,7 @@ test('renders test files with run buttons', () => {
       { name: 'first.test.ts', uri: 'file:///workspace/first.test.ts' },
       { name: 'second.test.ts', uri: 'file:///workspace/src/second.test.ts' },
     ]),
-  ).toEqual([
+  ).toStrictEqual([
     {
       childCount: 2,
       className: mergeClassNames('Viewlet', 'TestRunner', 'Tree'),

@@ -4,7 +4,7 @@ import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctio
 import { renderEventListeners } from '../src/parts/RenderEventListeners/RenderEventListeners.ts'
 
 test('renders run event listener', () => {
-  expect(renderEventListeners()).toEqual([
+  expect(renderEventListeners()).toStrictEqual([
     {
       name: DomEventListenerFunctions.HandleRun,
       params: ['handleRun', EventExpression.TargetName],
